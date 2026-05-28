@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth transition-colors duration-500">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Tech and Blockchain | Soluciones Web3 & Web5 Industriales</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Urbanist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        urbanist: ['Urbanist', 'sans-serif'],
+                    },
+                    colors: {
+                        cyberBlack: '#050507',
+                        cyberGray: '#0d0d11',
+                        cyberCard: '#12121a',
+                        neonMagenta: '#ff00ff',
+                        neonCian: '#00ffff',
+                        // Paleta Light Mode optimizada
+                        lightBg: '#f3f4f6',
+                        lightCard: '#ffffff',
+                        lightBorder: '#e5e7eb'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Personalizaciones de efectos Neón y animaciones */
+        .neon-glow-magenta {
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.4);
+        }
+        .neon-glow-cian {
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+        }
+        .neon-text-magenta {
+            text-shadow: 0 0 8px rgba(255, 0, 255, 0.6);
+        }
+        .neon-text-cian {
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+        }
+        
+        /* Animación de rejilla cibernética adaptable */
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        }
+        .dark .grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Glassmorphism Dinámico */
+        .glass-panel {
+            background: rgba(18, 18, 26, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .light .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        /* Animaciones para transiciones fluidas de paneles */
+        .swipe-transition {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="dark bg-cyberBlack text-gray-200 font-urbanist overflow-x-hidden grid-bg dark:bg-cyberBlack dark:text-gray-200 light:bg-lightBg light:text-gray-800 transition-colors duration-500">
+
+    <!-- CANVAS INTERACTIVO DE PARTÍCULAS RESPONSIVO -->
+    <canvas id="particleCanvas" class="fixed inset-0 z-0 pointer-events-none opacity-40 dark:opacity-40 light:opacity-20 transition-opacity duration-500"></canvas>
+
+    <!-- CAPAS DE LUCES DE COLOR ADAPTABLES -->
+    <div class="absolute top-0 left-1/4 w-[280px] sm:w-[500px] h-[280px] sm:h-[500px] rounded-full bg-neonMagenta/10 dark:bg-neonMagenta/10 light:bg-neonMagenta/5 blur-[80px] sm:blur-[120px] pointer-events-none"></div>
+    <div class="absolute top-1/3 right-1/4 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] rounded-full bg-neonCian/10 dark:bg-neonCian/10 light:bg-neonCian/5 blur-[100px] sm:blur-[150px] pointer-events-none" style="animation-delay: 2s;"></div>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-white/10 dark:border-white/10 light:border-black/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+            <!-- LOGOTIPO -->
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-neonMagenta to-neonCian flex items-center justify-center text-cyberBlack dark:text-cyberBlack light:text-white font-bold text-xl font-orbitron shadow-md shadow-neonCian/15">
+                    D
+                </div>
+                <div>
+                    <span class="font-orbitron font-extrabold tracking-wider text-gray-800 dark:text-white text-base sm:text-lg block md:inline">DIGITAL TECH</span>
+                    <span class="text-neonMagenta dark:text-neonMagenta light:text-purple-600 font-orbitron font-bold text-xs sm:text-sm block md:inline md:ml-1">& BLOCKCHAIN</span>
+                </div>
+            </a>
+
+            <!-- NAV LINKS DESKTOP -->
+            <nav class="hidden lg:flex items-center gap-6 xl:gap-8 font-orbitron text-xs tracking-widest text-gray-600 dark:text-gray-400">
+                <a href="#inicio" class="hover:text-neonCian dark:hover:text-neonCian light:hover:text-blue-600 transition-colors">INICIO</a>
+                <a href="#nosotros" class="hover:text-neonCian dark:hover:text-neonCian light:hover:text-blue-600 transition-colors">NOSOTROS</a>
+                <a href="#servicios" class="hover:text-neonMagenta dark:hover:text-neonMagenta light:hover:text-purple-600 transition-colors">SOLUCIONES</a>
+                <a href="#sandbox" class="hover:text-neonCian dark:hover:text-neonCian light:hover:text-blue-600 transition-colors">SANDBOX AI</a>
+                <a href="#tech" class="hover:text-neonMagenta dark:hover:text-neonMagenta light:hover:text-purple-600 transition-colors">TECNOLOGÍA</a>
+                <a href="#contacto" class="hover:text-neonCian dark:hover:text-neonCian light:hover:text-blue-600 transition-colors">CONTACTO</a>
+            </nav>
+
+            <!-- CONTROLES ADAPTABLES -->
+            <div class="flex items-center gap-3 sm:gap-4">
+                <!-- INTERRUPTOR DÍA/NOCHE DIMEABLE -->
+                <button onclick="toggleTheme()" class="w-10 h-10 rounded-xl bg-white/5 dark:bg-white/5 light:bg-black/5 hover:bg-white/10 dark:hover:bg-white/10 light:hover:bg-black/10 border border-white/10 dark:border-white/10 light:border-black/5 flex items-center justify-center text-lg transition-all duration-300 focus:outline-none" aria-label="Cambiar Tema">
+                    <i id="themeIcon" class="fa-solid fa-moon text-neonCian dark:text-neonCian light:text-purple-600"></i>
+                </button>
+
+                <!-- WALLET SIMULATOR BUTTON (SOPORTE TOUCH EXPANDIDO) -->
+                <button id="walletBtn" onclick="toggleWalletMock()" class="font-orbitron text-[10px] sm:text-xs tracking-wider px-4 sm:px-5 py-2.5 rounded-full border border-neonCian dark:border-neonCian light:border-blue-600 text-neonCian dark:text-neonCian light:text-blue-600 hover:bg-neonCian/10 dark:hover:bg-neonCian/10 light:hover:bg-blue-600/10 transition-all duration-300 flex items-center gap-2 shadow-sm hover:shadow-[0_0_15px_rgba(0,255,255,0.25)]">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span id="walletText" class="hidden sm:inline">CONECTAR WALLET</span>
+                    <span id="walletTextMobile" class="inline sm:hidden">WALLETS</span>
+                </button>
+
+                <!-- MENÚ HAMBURGUESA MOBILE -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-gray-800 dark:text-white hover:text-neonMagenta text-2xl focus:outline-none w-10 h-10 flex items-center justify-center" aria-label="Abrir Menú">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MENÚ MÓVIL EXPANSIBLE -->
+    <div id="mobileMenu" class="fixed inset-0 z-50 bg-cyberBlack/95 dark:bg-cyberBlack/95 light:bg-white/95 backdrop-blur-md hidden lg:hidden flex-col justify-center items-center gap-8 text-center transition-all duration-300">
+        <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 text-gray-800 dark:text-white hover:text-neonMagenta text-3xl p-3" aria-label="Cerrar Menú">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <nav class="flex flex-col gap-6 font-orbitron text-xl tracking-widest">
+            <a href="#inicio" onclick="toggleMobileMenu()" class="text-gray-800 dark:text-white hover:text-neonCian">INICIO</a>
+            <a href="#nosotros" onclick="toggleMobileMenu()" class="text-gray-800 dark:text-white hover:text-neonCian">NOSOTROS</a>
+            <a href="#servicios" onclick="toggleMobileMenu()" class="text-gray-800 dark:text-white hover:text-neonMagenta">SOLUCIONES</a>
+            <a href="#sandbox" onclick="toggleMobileMenu()" class="text-gray-800 dark:text-white hover:text-neonCian">SANDBOX AI</a>
+            <a href="#tech" onclick="toggleMobileMenu()" class="text-gray-800 dark:text-white hover:text-neonMagenta">TECNOLOGÍA</a>
+            <a href="#contacto" onclick="toggleMobileMenu()" class="text-gray-800 dark:text-white hover:text-neonCian">CONTACTO</a>
+        </nav>
+    </div>
+
+    <!-- NOTIFICACIÓN DE WALLET (CUSTOM) -->
+    <div id="walletNotification" class="fixed bottom-6 right-6 z-50 glass-panel border border-neonCian/30 p-4 rounded-xl shadow-[0_0_20px_rgba(0,255,255,0.15)] flex items-center gap-4 transform translate-y-20 opacity-0 transition-all duration-500 max-w-sm pointer-events-none">
+        <div class="w-10 h-10 rounded-full bg-neonCian/15 flex items-center justify-center text-neonCian text-lg">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div>
+            <h4 class="font-orbitron text-xs text-neonCian tracking-wider">WALLET CONECTADA</h4>
+            <p class="text-xs text-gray-400 dark:text-gray-400 light:text-gray-600 mt-1 font-mono" id="walletAddress">0x71C...8E90 (Rinkeby Testnet)</p>
+        </div>
+    </div>
+
+    <!-- SECCIONES PRINCIPALES -->
+    <main class="relative z-10">
+
+        <!-- HERO SECTION (INICIO) -->
+        <section id="inicio" class="relative min-h-[90vh] flex items-center justify-center py-12 sm:py-20 px-4 sm:px-6">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- TEXTO HERO -->
+                <div class="lg:col-span-7 space-y-6 sm:space-y-8 text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-neonMagenta/10 dark:bg-neonMagenta/10 light:bg-purple-600/10 border border-neonMagenta/20 text-neonMagenta dark:text-neonMagenta light:text-purple-700 text-[10px] sm:text-xs tracking-widest font-orbitron">
+                        <span class="w-2 h-2 rounded-full bg-neonMagenta animate-ping"></span>
+                        TECNOLOGÍA DE VANGUARDIA WEB3 &amp; WEB5
+                    </div>
+                    
+                    <h1 class="font-orbitron text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight leading-none text-gray-900 dark:text-white">
+                        INTEGRAMOS <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonMagenta to-neonCian neon-text-cian">WEB3 &amp; WEB5</span> <br>
+                        CON INTELIGENCIA ARTIFICIAL
+                    </h1>
+
+                    <p class="text-gray-600 dark:text-gray-400 text-base sm:text-lg md:text-xl max-w-2xl font-light leading-relaxed">
+                        Consultora e integradora de infraestructura digital descentralizada y desarrollo de software de alta gama. Convertimos modelos de negocios tradicionales en ecosistemas Web3 de alto rendimiento, interoperables y seguros.
+                    </p>
+
+                    <!-- ACCIONES HERO -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="#sandbox" class="w-full sm:w-auto text-center px-8 py-4 bg-gradient-to-r from-neonMagenta to-neonCian text-cyberBlack font-orbitron font-bold tracking-wider rounded-lg shadow-lg hover:shadow-[0_0_25px_rgba(0,255,255,0.5)] transition-all duration-300 transform hover:-translate-y-0.5">
+                            PROBAR SANDBOX IA
+                        </a>
+                        <a href="#servicios" class="w-full sm:w-auto text-center px-8 py-4 glass-panel border border-black/10 dark:border-white/10 light:border-black/10 text-gray-800 dark:text-white font-orbitron tracking-wider rounded-lg transition-all duration-300">
+                            NUESTROS SERVICIOS
+                        </a>
+                    </div>
+
+                    <!-- SOCIAL PROOF / MÉTRICAS HERO -->
+                    <div class="grid grid-cols-3 gap-4 sm:gap-6 pt-6 sm:pt-8 border-t border-black/10 dark:border-white/10 max-w-xl">
+                        <div>
+                            <span class="block font-orbitron text-xl sm:text-2xl md:text-3xl font-extrabold text-neonCian dark:text-neonCian light:text-blue-600">100%</span>
+                            <span class="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest">Garantía Técnica</span>
+                        </div>
+                        <div>
+                            <span class="block font-orbitron text-xl sm:text-2xl md:text-3xl font-extrabold text-neonMagenta dark:text-neonMagenta light:text-purple-600">Web5</span>
+                            <span class="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest">Ready Stack</span>
+                        </div>
+                        <div>
+                            <span class="block font-orbitron text-xl sm:text-2xl md:text-3xl font-extrabold text-gray-800 dark:text-white">AWS+S3</span>
+                            <span class="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest">Infraestructura</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ARTWORK HERO DINÁMICO (REAL-TIME BLOCKCHAIN FEEDS) -->
+                <div class="lg:col-span-5 relative flex justify-center">
+                    <div class="relative w-full max-w-[400px] sm:max-w-[450px] aspect-square rounded-3xl p-[1px] bg-gradient-to-br from-neonMagenta to-neonCian shadow-[0_0_30px_rgba(255,0,255,0.1)] dark:shadow-[0_0_50px_rgba(255,0,255,0.15)] overflow-hidden group">
+                        <div class="absolute inset-0 bg-cyberBlack rounded-[23px] overflow-hidden flex items-center justify-center">
+                            
+                            <!-- Imagen Representativa -->
+                            <img src="http://googleusercontent.com/image_collection/image_retrieval/7751411323272308513" 
+                                 onerror="this.src='https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=600&auto=format&fit=crop'"
+                                 class="w-full h-full object-cover opacity-75 dark:opacity-70 light:opacity-90 mix-blend-lighten dark:mix-blend-lighten light:mix-blend-normal scale-105 group-hover:scale-110 transition-transform duration-700" 
+                                 alt="Innovación Tecnológica Digital">
+                            
+                            <!-- Gradiente de fondo del arte -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-cyberBlack via-cyberBlack/30 to-transparent"></div>
+                            
+                            <!-- HUD DINÁMICO EN VIVO (ACTUALIZADO POR JAVASCRIPT) -->
+                            <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 glass-panel p-4 rounded-xl border border-white/10">
+                                <div class="flex justify-between items-center text-[10px] sm:text-xs font-orbitron">
+                                    <span class="text-neonCian"><i class="fa-solid fa-circle-nodes mr-1 animate-pulse"></i> SISTEMA ACTIVO</span>
+                                    <span class="text-gray-400 font-mono" id="hudBlockNumber">BLOQUE #7423</span>
+                                </div>
+                                <div class="w-full bg-white/10 h-1.5 rounded-full mt-2 overflow-hidden">
+                                    <div id="hudGasBar" class="w-3/4 h-full bg-gradient-to-r from-neonMagenta to-neonCian transition-all duration-1000"></div>
+                                </div>
+                                <div class="flex justify-between text-[9px] sm:text-[10px] font-mono text-gray-400 mt-2">
+                                    <span>Gas: <strong class="text-neonMagenta" id="hudGasVal">35 Gwei</strong></span>
+                                    <span>Tx Latency: <strong class="text-neonCian">1.2s</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN: NOSOTROS -->
+        <section id="nosotros" class="py-20 sm:py-24 px-4 sm:px-6 bg-cyberGray/40 dark:bg-cyberGray/50 light:bg-white/60 relative border-y border-black/5 dark:border-white/5 transition-colors duration-500">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                    
+                    <!-- TEXTO NOSOTROS -->
+                    <div class="space-y-6">
+                        <h2 class="font-orbitron text-xs tracking-widest text-neonCian dark:text-neonCian light:text-blue-600 uppercase flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-neonCian rounded-full"></span> ¿QUIÉNES SOMOS?
+                        </h2>
+                        <h3 class="font-orbitron text-3xl sm:text-5xl font-extrabold leading-tight text-gray-900 dark:text-white">
+                            Arquitectos de Ecosistemas <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonMagenta to-neonCian">Descentralizados</span>
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-base sm:text-lg leading-relaxed">
+                            Somos una boutique creativa y técnica especializada en el diseño, desarrollo e implementación de arquitecturas digitales Web3 y Web5 de última generación.
+                        </p>
+                        <p class="text-gray-600 dark:text-gray-400 text-base sm:text-lg leading-relaxed">
+                            A diferencia del software corporativo convencional, unimos la robustez de plataformas probadas como <strong class="text-gray-900 dark:text-white">Laravel</strong> y <strong class="text-gray-900 dark:text-white">React</strong> con el poder inmutable de las cadenas de bloques más eficientes del mercado. Nuestro equipo se anticipa a los cambios del mercado, brindando soporte integral desde el concepto UX/UI hasta la gestión de contratos inteligentes auditados.
+                        </p>
+                        
+                        <!-- Lista de Capacidades con Toques Robustos -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                            <div class="flex items-center gap-3">
+                                <div class="text-neonMagenta"><i class="fa-solid fa-shield-halved"></i></div>
+                                <span class="font-orbitron text-xs tracking-wider text-gray-700 dark:text-gray-300">Auditoría Criptográfica Certificada</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="text-neonCian"><i class="fa-solid fa-code"></i></div>
+                                <span class="font-orbitron text-xs tracking-wider text-gray-700 dark:text-gray-300">Despliegue Multi-Chain</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="text-neonMagenta"><i class="fa-solid fa-fingerprint"></i></div>
+                                <span class="font-orbitron text-xs tracking-wider text-gray-700 dark:text-gray-300">Identidad Descentralizada (DID)</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="text-neonCian"><i class="fa-solid fa-chart-line"></i></div>
+                                <span class="font-orbitron text-xs tracking-wider text-gray-700 dark:text-gray-300">Integración de Agentes de IA</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CONTROL DESLIZABLE TÁCTIL (SWIPER MÓVIL / LAYOUT RESPONSIVO DINÁMICO) -->
+                    <div class="relative overflow-hidden py-4 px-1">
+                        <!-- Botones de Navegación del Carrusel en móvil -->
+                        <div class="flex lg:hidden justify-end gap-2 mb-4">
+                            <button onclick="prevDomainSlide()" class="w-10 h-10 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center text-gray-700 dark:text-white hover:bg-neonMagenta/10 hover:text-neonMagenta transition-colors" aria-label="Anterior">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <button onclick="nextDomainSlide()" class="w-10 h-10 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center text-gray-700 dark:text-white hover:bg-neonCian/10 hover:text-neonCian transition-colors" aria-label="Siguiente">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- Track del Carrusel (Se convierte en Grid en lg) -->
+                        <div id="domainContainer" class="flex lg:grid lg:grid-cols-2 gap-6 swipe-transition" style="transform: translateX(0px);">
+                            
+                            <!-- Tarjeta 1 -->
+                            <div class="min-w-full lg:min-w-0 glass-panel p-6 rounded-2xl border border-black/5 dark:border-white/5 hover:border-neonMagenta/30 transition-all duration-300 shadow-sm flex flex-col justify-between">
+                                <div class="mb-4">
+                                    <img src="http://googleusercontent.com/image_collection/image_retrieval/18190088657550668376" 
+                                         onerror="this.src='https://images.unsplash.com/photo-1605792657660-596af9009e82?q=80&w=400&auto=format&fit=crop'"
+                                         class="w-full h-40 object-cover rounded-xl mb-4 opacity-75 group-hover:opacity-100 transition-opacity" 
+                                         alt="Infraestructura de Nodos Blockchain">
+                                    <h4 class="font-orbitron text-sm font-bold text-neonCian dark:text-neonCian light:text-blue-600 tracking-wider mb-2">INFRAESTRUCTURA DE NODOS</h4>
+                                    <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">Implementamos nodos y oráculos dedicados con tiempos de respuesta de milisegundos y soporte multi-cloud.</p>
+                                </div>
+                            </div>
+
+                            <!-- Tarjeta 2 -->
+                            <div class="min-w-full lg:min-w-0 glass-panel p-6 rounded-2xl border border-black/5 dark:border-white/5 hover:border-neonCian/30 transition-all duration-300 shadow-sm flex flex-col justify-between">
+                                <div class="mb-4">
+                                    <img src="http://googleusercontent.com/image_collection/image_retrieval/14110379647135741123" 
+                                         onerror="this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=400&auto=format&fit=crop'"
+                                         class="w-full h-40 object-cover rounded-xl mb-4 opacity-75 group-hover:opacity-100 transition-opacity" 
+                                         alt="Panel de Control Moderno UI/UX">
+                                    <h4 class="font-orbitron text-sm font-bold text-neonMagenta dark:text-neonMagenta light:text-purple-600 tracking-wider mb-2">PANEL DE CONTROL AVANZADO</h4>
+                                    <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">Interfaces analíticas en vivo con control de accesos jerárquicos por roles y unificación de datos híbridos.</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Indicadores de puntos para móvil -->
+                        <div id="dotIndicators" class="flex lg:hidden justify-center gap-2 mt-4">
+                            <span class="w-2.5 h-2.5 rounded-full bg-neonMagenta transition-all duration-300" onclick="goToDomainSlide(0)"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-gray-500/40 transition-all duration-300" onclick="goToDomainSlide(1)"></span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: PILARES DE ÉXITO -->
+        <section class="py-16 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                <h2 class="font-orbitron text-xs tracking-widest text-neonMagenta dark:text-neonMagenta light:text-purple-600 uppercase">PILARES DE NEGOCIO</h2>
+                <h3 class="font-orbitron text-3xl md:text-4xl font-extrabold mt-3 text-gray-900 dark:text-white">Comprometidos con la Excelencia</h3>
+                <div class="h-1 w-20 bg-gradient-to-r from-neonMagenta to-neonCian mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Pilar 1 -->
+                <div class="glass-panel p-8 rounded-2xl border border-black/5 dark:border-white/5 hover:border-neonMagenta/30 transition-all duration-500 relative group overflow-hidden shadow-sm">
+                    <div class="absolute -right-8 -bottom-8 text-black/5 dark:text-white/5 text-9xl font-bold group-hover:scale-110 transition-transform duration-500">1</div>
+                    <div class="w-14 h-14 rounded-xl bg-neonMagenta/10 border border-neonMagenta/20 flex items-center justify-center text-neonMagenta text-2xl mb-6">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h4 class="font-orbitron text-lg font-bold text-gray-900 dark:text-white mb-3">100% Garantía en Calidad</h4>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                        Nuestra metodología incorpora planes de pruebas unitarias y de estrés automatizados que eliminan cualquier riesgo de despliegue crítico. Tu producto funciona de manera impecable desde el primer bloque.
+                    </p>
+                </div>
+                <!-- Pilar 2 -->
+                <div class="glass-panel p-8 rounded-2xl border border-black/5 dark:border-white/5 hover:border-neonCian/30 transition-all duration-500 relative group overflow-hidden shadow-sm">
+                    <div class="absolute -right-8 -bottom-8 text-black/5 dark:text-white/5 text-9xl font-bold group-hover:scale-110 transition-transform duration-500">2</div>
+                    <div class="w-14 h-14 rounded-xl bg-neonCian/10 border border-neonCian/20 flex items-center justify-center text-neonCian text-2xl mb-6">
+                        <i class="fa-solid fa-chess-knight"></i>
+                    </div>
+                    <h4 class="font-orbitron text-lg font-bold text-gray-900 dark:text-white mb-3">Enfoque de Negocio Estratégico</h4>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                        Desarrollar por desarrollar no tiene sentido. Analizamos el mercado objetivo, diseñamos la tokenómica óptima y definimos el viaje del cliente para asegurar un retorno de inversión claro y medible.
+                    </p>
+                </div>
+                <!-- Pilar 3 -->
+                <div class="glass-panel p-8 rounded-2xl border border-black/5 dark:border-white/5 hover:border-neonMagenta/30 transition-all duration-500 relative group overflow-hidden shadow-sm">
+                    <div class="absolute -right-8 -bottom-8 text-black/5 dark:text-white/5 text-9xl font-bold group-hover:scale-110 transition-transform duration-500">3</div>
+                    <div class="w-14 h-14 rounded-xl bg-neonMagenta/10 border border-neonMagenta/20 flex items-center justify-center text-neonMagenta text-2xl mb-6">
+                        <i class="fa-solid fa-fingerprint"></i>
+                    </div>
+                    <h4 class="font-orbitron text-lg font-bold text-gray-900 dark:text-white mb-3">Interfaces de Nivel Industrial</h4>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                        Creamos interfaces UI/UX inmersivas que logran retener a los usuarios modernos. El modo día/noche y la adaptación fluida a pantallas móviles aseguran la accesibilidad global de tus aplicaciones.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: PORTFOLIO DE CAPACIDADES (SOLUCIONES) -->
+        <section id="servicios" class="py-20 sm:py-24 px-4 sm:px-6 bg-cyberGray/40 dark:bg-cyberGray/40 light:bg-white/40 border-t border-black/5 dark:border-white/5 transition-colors duration-500">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-16 gap-6">
+                    <div>
+                        <h2 class="font-orbitron text-xs tracking-widest text-neonCian dark:text-neonCian light:text-blue-600 uppercase">SERVICIOS INDUSTRIALES</h2>
+                        <h3 class="font-orbitron text-3xl sm:text-5xl font-extrabold mt-3 text-gray-900 dark:text-white">¿Qué construimos para ti?</h3>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 max-w-lg text-sm sm:text-base leading-relaxed">
+                        Nuestra especialización incluye desde el diseño de marca corporativa hasta arquitecturas Web5 de alta disponibilidad en nube distribuida.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Servicio 1 -->
+                    <div class="glass-panel p-8 rounded-2xl border border-black/5 dark:border-white/5 hover:border-neonMagenta/30 transition-all duration-300">
+                        <div class="text-neonCian dark:text-neonCian light:text-blue-600 text-3xl mb-6"><i class="fa-solid fa-code"></i></div>
+                        <h4 class="font-orbitron text-lg font-bold text-gray-900 dark:text-white mb-3">Diseño UI/UX y Wireframes</h4>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-4">
+                            Mapeamos el flujo de usuario a través de mockups precisos que garantizan interfaces atractivas, modernas y fluidas para el ecosistema Web3.
+                        </p>
+                        <span class="text-xs font-orbitron tracking-wider text-neonMagenta dark:text-neonMagenta light:text-purple-600">Figma • Framer • Adobe Suite</span>
+                    </div>
+                    <!-- Servicio 2 -->
+                    <div class="glass-panel p-8 rounded-2xl border border-black/5 dark:border-white/5 hover:border-neonCian/30 transition-all duration-300">
+                        <div class="text-neonMagenta dark:text-neonMagenta light:text-purple-600 text-3xl mb-6"><i class="fa-solid fa-cubes"></i></div>
+                        <h4 class="font-orbitron text-lg font-bold text-gray-900 dark:text-white mb-3">Desarrollo Web3 / Web5</h4>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-4">
+                            Plataformas que aprovechan la inmutabilidad de la cadena de bloques con sistemas híbridos de identidad digital soberana y almacenes de datos cifrados.
+                        </p>
+                        <span class="text-xs font-orbitron tracking-wider text-neonCian dark:text-neonCian light:text-blue-600">Solidity • TBD Web5 SDK • Rust</span>
+                    </div>
+                    <!-- Servicio 3 -->
+                    <div class="glass-panel p-8 rounded-2xl border border-black/5 dark:border-white/5 hover:border-neonMagenta/30 transition-all duration-300">
+                        <div class="text-neonCian dark:text-neonCian light:text-blue-600 text-3xl mb-6"><i class="fa-solid fa-gears"></i></div>
+                        <h4 class="font-orbitron text-lg font-bold text-gray-900 dark:text-white mb-3">Admin Panel a Medida</h4>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-4">
+                            Construimos consolas de administración robustas con control de accesos basados en roles, auditorías de logs internas y reportes analíticos avanzados.
+                        </p>
+                        <span class="text-xs font-orbitron tracking-wider text-neonMagenta dark:text-neonMagenta light:text-purple-600">Laravel • ReactJS • PostgreSQL</span>
+                    </div>
+                    <!-- Servicio 4 -->
+                    <div class="glass-panel p-8 rounded-2xl border border-black/5 dark:border-white/5 hover:border-neonCian/30 transition-all duration-300">
+                        <div class="text-neonMagenta dark:text-neonMagenta light:text-purple-600 text-3xl mb-6"><i class="fa-solid fa-chart-pie"></i></div>
+                        <h4 class="font-orbitron text-lg font-bold text-gray-900 dark:text-white mb-3">Gráficos y Estadísticas</h4>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-4">
+                            Representación gráfica y paneles analíticos en tiempo real de transacciones, interacciones de contratos inteligentes e indicadores de rendimiento de negocio.
+                        </p>
+                        <span class="text-xs font-orbitron tracking-wider text-neonCian dark:text-neonCian light:text-blue-600">Chart.js • ApexCharts • Recharts</span>
+                    </div>
+                    <!-- Servicio 5 -->
+                    <div class="glass-panel p-8 rounded-2xl border border-black/5 dark:border-white/5 hover:border-neonMagenta/30 transition-all duration-300">
+                        <div class="text-neonCian dark:text-neonCian light:text-blue-600 text-3xl mb-6"><i class="fa-solid fa-laptop-code"></i></div>
+                        <h4 class="font-orbitron text-lg font-bold text-gray-900 dark:text-white mb-3">Entornos de Ensayo (Staging)</h4>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-4">
+                            Levantamos entornos de pruebas paralelos idénticos a producción (Sandbox), garantizando el flujo correcto de los procesos comerciales antes del despliegue en Mainnet.
+                        </p>
+                        <span class="text-xs font-orbitron tracking-wider text-neonMagenta dark:text-neonMagenta light:text-purple-600">Docker • Localhost Testnets • Hardhat</span>
+                    </div>
+                    <!-- Servicio 6 -->
+                    <div class="glass-panel p-8 rounded-2xl border border-black/5 dark:border-white/5 hover:border-neonCian/30 transition-all duration-300">
+                        <div class="text-neonMagenta dark:text-neonMagenta light:text-purple-600 text-3xl mb-6"><i class="fa-solid fa-bullseye"></i></div>
+                        <h4 class="font-orbitron text-lg font-bold text-gray-900 dark:text-white mb-3">Branding Corporativo</h4>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-4">
+                            Creamos la identidad visual completa y las pautas estéticas de tu marca técnica, adaptándola perfectamente a las expectativas de la industria moderna.
+                        </p>
+                        <span class="text-xs font-orbitron tracking-wider text-neonCian dark:text-neonCian light:text-blue-600">Brandbook • Logos • Social Kits</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN INTERACTIVA: SANDBOX DE AUDITORÍA CON IA (SANDBOX AI) -->
+        <section id="sandbox" class="py-20 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-cyberBlack via-cyberGray to-cyberBlack dark:from-cyberBlack dark:via-cyberGray dark:to-cyberBlack light:from-lightBg light:via-white light:to-lightBg border-t border-black/5 dark:border-white/5 transition-all duration-500">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-neonCian/10 border border-neonCian/20 text-neonCian text-xs tracking-widest font-orbitron mb-4">
+                        <i class="fa-solid fa-microchip animate-pulse"></i> DEMO INTERACTIVA
+                    </div>
+                    <h2 class="font-orbitron text-3xl md:text-5xl font-extrabold text-gray-900 dark:text-white">Prueba la Auditoría de Contratos Inteligentes con IA</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mt-4 text-base">
+                        Simula cómo trabaja nuestro sistema de análisis automatizado de vulnerabilidades en código Solidity. Pega tu código o usa la plantilla de prueba para recibir un veredicto instantáneo.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    <!-- Editor de código (Input) -->
+                    <div class="lg:col-span-7 glass-panel rounded-2xl border border-black/10 dark:border-white/10 p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-xs font-orbitron text-neonMagenta tracking-widest uppercase"><i class="fa-solid fa-code mr-1.5"></i> Editor de Contratos (Solidity)</span>
+                                <button onclick="loadTemplateCode()" class="text-xs text-neonCian dark:text-neonCian light:text-blue-600 font-orbitron hover:underline flex items-center gap-1 p-2">
+                                    <i class="fa-solid fa-file-import"></i> Cargar Plantilla Vulnerable
+                                </button>
+                            </div>
+                            <!-- Textarea Editor Adaptado -->
+                            <textarea id="smartContractCode" class="w-full h-80 bg-cyberBlack dark:bg-cyberBlack light:bg-gray-100 text-gray-300 dark:text-gray-300 light:text-gray-800 font-mono text-sm p-4 rounded-xl border border-black/10 dark:border-white/10 focus:border-neonCian focus:ring-1 focus:ring-neonCian outline-none resize-none transition-all" placeholder="// Escribe o pega tu Smart Contract en Solidity aquí para auditar..."></textarea>
+                        </div>
+                        <div class="mt-6 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
+                            <p class="text-xs text-gray-500 font-light">Nota: Esta simulación está impulsada por un análisis sintáctico inteligente.</p>
+                            <button onclick="simulateAudit()" class="w-full sm:w-auto px-6 py-3 bg-neonCian text-cyberBlack font-orbitron font-bold tracking-wider text-xs rounded-lg shadow-md hover:shadow-[0_0_15px_rgba(0,255,255,0.4)] transition-all duration-300">
+                                <i class="fa-solid fa-shield-virus mr-1.5"></i> AUDITAR AHORA
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Consola de Reporte (Output) -->
+                    <div class="lg:col-span-5 glass-panel rounded-2xl border border-black/10 dark:border-white/10 p-6 flex flex-col justify-between bg-cyberGray/50 dark:bg-[#151522]/40 light:bg-white/40">
+                        <div>
+                            <h4 class="text-xs font-orbitron text-gray-500 dark:text-gray-400 tracking-widest uppercase mb-4"><i class="fa-solid fa-terminal mr-1.5"></i> Consola de Resultados</h4>
+                            
+                            <!-- Estado inicial/Consola de Carga -->
+                            <div id="auditConsoleContent" class="space-y-4 font-mono text-sm text-gray-700 dark:text-gray-300">
+                                <div class="text-gray-500 font-mono">
+                                    &gt; Esperando código en el editor... <br>
+                                    &gt; Presione "AUDITAR AHORA" para iniciar el análisis criptográfico.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Score de Seguridad / Badge -->
+                        <div class="pt-6 border-t border-black/5 dark:border-white/5 flex items-center justify-between" id="scoreSection">
+                            <div>
+                                <span class="text-xs text-gray-500 dark:text-gray-500 uppercase tracking-wider block">Nivel de Seguridad</span>
+                                <span class="text-xl font-orbitron font-bold text-gray-500 dark:text-gray-400" id="safetyScore">-- / 100</span>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-black/5 dark:bg-white/5 text-gray-500 dark:text-gray-400" id="safetyBadge">INACTIVO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: NUESTRO STACK TECNOLÓGICO -->
+        <section id="tech" class="py-20 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Área de Texto -->
+                <div class="lg:col-span-5 space-y-6">
+                    <h2 class="font-orbitron text-xs tracking-widest text-neonMagenta dark:text-neonMagenta light:text-purple-600 uppercase">CONFIABILIDAD</h2>
+                    <h3 class="font-orbitron text-3xl sm:text-5xl font-extrabold leading-tight text-gray-900 dark:text-white">Tecnología de Grado Militar</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-base leading-relaxed">
+                        No improvisamos con arquitecturas de tendencias pasajeras. Construimos sobre un núcleo robusto verificado por estándares globales de rendimiento tecnológico.
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-400 text-base leading-relaxed">
+                        Nuestra pila tecnológica híbrida combina la velocidad e interactividad del desarrollo en interfaces ReactJS con la infalibilidad estructurada de los servidores en PHP / Laravel e integraciones AWS de alta redundancia.
+                    </p>
+                </div>
+
+                <!-- Tabla de Stack Tecnológico de Fácil Toque -->
+                <div class="lg:col-span-7 overflow-x-auto">
+                    <div class="inline-block min-w-full align-middle">
+                        <div class="overflow-hidden border border-black/10 dark:border-white/10 rounded-2xl">
+                            <table class="min-w-full divide-y divide-black/10 dark:divide-white/10">
+                                <thead class="bg-gray-100 dark:bg-cyberGray">
+                                    <tr>
+                                        <th scope="col" class="py-4 px-6 text-left font-orbitron text-xs tracking-widest text-neonCian dark:text-neonCian light:text-blue-600 uppercase">CAPA DE DESARROLLO</th>
+                                        <th scope="col" class="py-4 px-6 text-left font-orbitron text-xs tracking-widest text-neonCian dark:text-neonCian light:text-blue-600 uppercase">TECNOLOGÍA REINA</th>
+                                        <th scope="col" class="py-4 px-6 text-left font-orbitron text-xs tracking-widest text-neonCian dark:text-neonCian light:text-blue-600 uppercase">PROPÓSITO CLAVE</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-black/5 dark:divide-white/5 bg-white dark:bg-cyberBlack">
+                                    <tr class="hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150">
+                                        <td class="py-4 px-6 text-sm font-semibold text-gray-850 dark:text-white">Ecosistema Backend</td>
+                                        <td class="py-4 px-6 text-sm text-neonMagenta dark:text-neonMagenta light:text-purple-600 font-mono font-bold">PHP / Laravel</td>
+                                        <td class="py-4 px-6 text-xs text-gray-600 dark:text-gray-400">Sólido control de accesos, arquitectura MVC e integraciones empresariales rápidas.</td>
+                                    </tr>
+                                    <tr class="hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150">
+                                        <td class="py-4 px-6 text-sm font-semibold text-gray-850 dark:text-white">Capa Cliente (Frontend)</td>
+                                        <td class="py-4 px-6 text-sm text-neonCian dark:text-neonCian light:text-blue-600 font-mono font-bold">ReactJS / Next.js</td>
+                                        <td class="py-4 px-6 text-xs text-gray-600 dark:text-gray-400">Aplicaciones web interactivas veloces con estado centralizado y adaptabilidad.</td>
+                                    </tr>
+                                    <tr class="hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150">
+                                        <td class="py-4 px-6 text-sm font-semibold text-gray-850 dark:text-white">Estructura Web3</td>
+                                        <td class="py-4 px-6 text-sm text-neonMagenta dark:text-neonMagenta light:text-purple-600 font-mono font-bold">Solidity / Hardhat</td>
+                                        <td class="py-4 px-6 text-xs text-gray-600 dark:text-gray-400">Contratos inteligentes inmutables y optimización estricta de consumo de Gas.</td>
+                                    </tr>
+                                    <tr class="hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150">
+                                        <td class="py-4 px-6 text-sm font-semibold text-gray-850 dark:text-white">Integración Web5</td>
+                                        <td class="py-4 px-6 text-sm text-neonCian dark:text-neonCian light:text-blue-600 font-mono font-bold">DID / DWN Protocol</td>
+                                        <td class="py-4 px-6 text-xs text-gray-600 dark:text-gray-400">Identificadores descentralizados y almacenes personales de datos soberanos.</td>
+                                    </tr>
+                                    <tr class="hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150">
+                                        <td class="py-4 px-6 text-sm font-semibold text-gray-850 dark:text-white">Nube & Redundancia</td>
+                                        <td class="py-4 px-6 text-sm text-neonMagenta dark:text-neonMagenta light:text-purple-600 font-mono font-bold">AWS S3 / EC2</td>
+                                        <td class="py-4 px-6 text-xs text-gray-600 dark:text-gray-400">Almacenamiento escalable de activos, bases de datos optimizadas en la nube.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE MÉTRICAS (Barras de Skill Dinámicas) -->
+        <section class="py-16 sm:py-20 px-4 sm:px-6 bg-cyberGray/30 dark:bg-cyberGray/30 light:bg-white/40 border-y border-black/5 dark:border-white/5 transition-colors duration-500">
+            <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <!-- Texto descriptivo -->
+                <div class="space-y-6">
+                    <h2 class="font-orbitron text-xs tracking-widest text-neonCian dark:text-neonCian light:text-blue-600 uppercase">MÉTRICAS INDUSTRIALES</h2>
+                    <h3 class="font-orbitron text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white">Eficiencia Garantizada de Nuestros Desarrollos</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                        Nuestras soluciones tecnológicas están validadas bajo rigurosos protocolos de auditoría interna y pruebas integrales de seguridad. Evaluamos constantemente tres áreas de rendimiento clave.
+                    </p>
+                </div>
+                <!-- Barras de Skill Dinámicas -->
+                <div class="space-y-6">
+                    <!-- Barra 1 -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-xs font-orbitron">
+                            <span class="text-gray-800 dark:text-white font-semibold">Seguridad de Smart Contracts</span>
+                            <span class="text-neonMagenta">98%</span>
+                        </div>
+                        <div class="h-3 w-full bg-black/10 dark:bg-white/10 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-neonMagenta to-neonCian rounded-full w-[98%] animate-pulse"></div>
+                        </div>
+                    </div>
+                    <!-- Barra 2 -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-xs font-orbitron">
+                            <span class="text-gray-800 dark:text-white font-semibold">Escalabilidad de Infraestructura Cloud</span>
+                            <span class="text-neonCian">95%</span>
+                        </div>
+                        <div class="h-3 w-full bg-black/10 dark:bg-white/10 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-neonCian to-neonMagenta rounded-full w-[95%] animate-pulse"></div>
+                        </div>
+                    </div>
+                    <!-- Barra 3 -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-xs font-orbitron">
+                            <span class="text-gray-800 dark:text-white font-semibold">Retención & Usabilidad UX/UI</span>
+                            <span class="text-neonMagenta">90%</span>
+                        </div>
+                        <div class="h-3 w-full bg-black/10 dark:bg-white/10 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-neonMagenta to-neonCian rounded-full w-[90%] animate-pulse"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: MANIFIESTO Y CITAS -->
+        <section class="relative py-20 sm:py-24 px-4 sm:px-6 overflow-hidden bg-cyberBlack">
+            <!-- Background Image Overlay robusto -->
+            <div class="absolute inset-0 bg-cover bg-center opacity-10 mix-blend-color-dodge pointer-events-none" style="background-image: url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=1200&auto=format&fit=crop');"></div>
+            
+            <div class="max-w-4xl mx-auto text-center relative z-10 space-y-8">
+                <div class="text-neonCian text-4xl"><i class="fa-solid fa-quote-left"></i></div>
+                <blockquote class="font-orbitron text-xl sm:text-3xl md:text-5xl font-extrabold italic leading-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-neonCian">
+                    "Tecnología interoperable, escalable, inmersiva y fácil de usar... Definitivamente tecnologías de otro nivel."
+                </blockquote>
+                <p class="font-orbitron text-xs tracking-widest text-neonMagenta uppercase">— Filosofía del Manifiesto Digital Tech &amp; Blockchain</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CONTACTO & FORMULARIO -->
+        <section id="contacto" class="py-20 sm:py-24 px-4 sm:px-6 bg-cyberGray/50 dark:bg-cyberGray/50 light:bg-white/50 border-t border-black/5 dark:border-white/5 relative transition-colors duration-500">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                    
+                    <!-- INFO DE CONTACTO (Izquierda) -->
+                    <div class="lg:col-span-5 space-y-8">
+                        <div>
+                            <h2 class="font-orbitron text-xs tracking-widest text-neonCian dark:text-neonCian light:text-blue-600 uppercase">COMENZAR PROYECTO</h2>
+                            <h3 class="font-orbitron text-3xl sm:text-5xl font-extrabold mt-3 text-gray-900 dark:text-white">Desarrollemos el Futuro Juntos</h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 text-base leading-relaxed">
+                            ¿Tienes una idea innovadora o buscas integrar infraestructura Web3/Web5 en tu plataforma empresarial? Escríbenos, nuestro equipo de ingenieros senior responderá tu solicitud en menos de 24 horas hábiles.
+                        </p>
+
+                        <div class="space-y-6 pt-4">
+                            <!-- Email -->
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-neonMagenta/10 border border-neonMagenta/20 flex items-center justify-center text-neonMagenta text-xl">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-500 uppercase block tracking-wider font-semibold">CORREO ELECTRÓNICO</span>
+                                    <a href="mailto:digitaltechandblockchain@gmail.com" class="text-sm font-semibold text-gray-850 dark:text-white hover:text-neonCian transition-colors">digitaltechandblockchain@gmail.com</a>
+                                </div>
+                            </div>
+                            <!-- Phone -->
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-neonCian/10 border border-neonCian/20 flex items-center justify-center text-neonCian text-xl">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-500 uppercase block tracking-wider font-semibold">WHATSAPP / TELÉFONO</span>
+                                    <a href="tel:+573214126512" class="text-sm font-semibold text-gray-850 dark:text-white hover:text-neonMagenta transition-colors">+57 321 412 6512</a>
+                                </div>
+                            </div>
+                            <!-- Location -->
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-neonMagenta/10 border border-neonMagenta/20 flex items-center justify-center text-neonMagenta text-xl">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-500 uppercase block tracking-wider font-semibold">UBICACIÓN GLOBAL</span>
+                                    <span class="text-sm font-semibold text-gray-850 dark:text-white">Bogotá, Colombia (Servicio Global)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FORMULARIO DE CONTACTO (Derecha) -->
+                    <div class="lg:col-span-7 glass-panel rounded-3xl border border-black/10 dark:border-white/10 p-6 sm:p-10">
+                        <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="font-orbitron text-xs tracking-wider text-gray-700 dark:text-gray-300 uppercase block">Nombre Completo</label>
+                                    <input required type="text" id="formName" class="w-full bg-white dark:bg-cyberBlack light:bg-gray-100 text-gray-800 dark:text-gray-300 font-urbanist text-sm p-4 rounded-xl border border-black/10 dark:border-white/10 focus:border-neonCian focus:ring-1 focus:ring-neonCian outline-none transition-colors" placeholder="Ej. John Doe">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="font-orbitron text-xs tracking-wider text-gray-700 dark:text-gray-300 uppercase block">Correo Electrónico</label>
+                                    <input required type="email" id="formEmail" class="w-full bg-white dark:bg-cyberBlack light:bg-gray-100 text-gray-800 dark:text-gray-300 font-urbanist text-sm p-4 rounded-xl border border-black/10 dark:border-white/10 focus:border-neonCian focus:ring-1 focus:ring-neonCian outline-none transition-colors" placeholder="Ej. john@compay.com">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="font-orbitron text-xs tracking-wider text-gray-700 dark:text-gray-300 uppercase block">Teléfono / Celular</label>
+                                    <input type="text" id="formPhone" class="w-full bg-white dark:bg-cyberBlack light:bg-gray-100 text-gray-800 dark:text-gray-300 font-urbanist text-sm p-4 rounded-xl border border-black/10 dark:border-white/10 focus:border-neonCian focus:ring-1 focus:ring-neonCian outline-none transition-colors" placeholder="+57 300 0000000">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="font-orbitron text-xs tracking-wider text-gray-700 dark:text-gray-300 uppercase block">Servicio Requerido</label>
+                                    <select id="formService" class="w-full bg-white dark:bg-cyberBlack light:bg-gray-100 text-gray-800 dark:text-gray-300 font-urbanist text-sm p-4 rounded-xl border border-black/10 dark:border-white/10 focus:border-neonCian focus:ring-1 focus:ring-neonCian outline-none transition-colors">
+                                        <option value="web3">Desarrollo Web3 / Web5</option>
+                                        <option value="uiux">Diseño UI/UX Avanzado</option>
+                                        <option value="audit">Auditoría Smart Contracts & IA</option>
+                                        <option value="admin">Admin Dashboard & Laravel</option>
+                                        <option value="branding">Branding & Marca Corporativa</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="font-orbitron text-xs tracking-wider text-gray-700 dark:text-gray-300 uppercase block">Mensaje / Requerimientos</label>
+                                <textarea required id="formMessage" rows="4" class="w-full bg-white dark:bg-cyberBlack light:bg-gray-100 text-gray-800 dark:text-gray-300 font-urbanist text-sm p-4 rounded-xl border border-black/10 dark:border-white/10 focus:border-neonCian focus:ring-1 focus:ring-neonCian outline-none transition-colors resize-none" placeholder="Cuéntanos un poco sobre tu ecosistema tecnológico..."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 bg-gradient-to-r from-neonMagenta to-neonCian text-cyberBlack font-orbitron font-bold tracking-wider rounded-xl shadow-lg hover:shadow-[0_0_25px_rgba(0,255,255,0.4)] transition-all duration-300 transform hover:-translate-y-0.5">
+                                ENVIAR CONSULTA TECNOLÓGICA
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-cyberBlack dark:bg-cyberBlack light:bg-gray-200 border-t border-black/10 dark:border-white/10 py-12 px-6 relative z-10 transition-colors duration-500">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <!-- Left Brand -->
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-neonMagenta to-neonCian flex items-center justify-center text-cyberBlack font-bold text-lg font-orbitron">
+                    D
+                </div>
+                <span class="font-orbitron font-semibold tracking-wider text-sm text-gray-850 dark:text-white">DIGITAL TECH &amp; BLOCKCHAIN © 2026</span>
+            </div>
+
+            <!-- Nav indicators -->
+            <div class="flex flex-wrap gap-6 text-xs font-orbitron text-gray-500 dark:text-gray-400 justify-center">
+                <a href="#inicio" class="hover:text-neonCian">Inicio</a>
+                <a href="#nosotros" class="hover:text-neonMagenta">Nosotros</a>
+                <a href="#servicios" class="hover:text-neonCian">Soluciones</a>
+                <a href="#tech" class="hover:text-neonMagenta">Infraestructura</a>
+            </div>
+
+            <!-- Social channels -->
+            <div class="flex items-center gap-4 text-xl">
+                <a href="#" class="text-gray-500 hover:text-neonCian transition-colors" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="#" class="text-gray-500 hover:text-neonMagenta transition-colors" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="text-gray-500 hover:text-neonCian transition-colors" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#" class="text-gray-500 hover:text-neonMagenta transition-colors" aria-label="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+        </div>
+        <div class="text-center text-[10px] text-gray-500 mt-8 font-mono">
+            Impulsado por tecnologías criptográficas y almacenamiento distribuido redundante.
+        </div>
+    </footer>
+
+    <!-- MODAL DE ÉXITO DE CONTACTO (SOPORTE TOUCH EXTRA) -->
+    <div id="successModal" class="fixed inset-0 bg-cyberBlack/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-panel max-w-md w-full rounded-3xl border border-neonCian/30 p-8 text-center space-y-6 shadow-[0_0_50px_rgba(0,255,255,0.2)]">
+            <div class="w-20 h-20 rounded-full bg-neonCian/15 border border-neonCian/30 mx-auto flex items-center justify-center text-neonCian text-4xl shadow-lg shadow-neonCian/10 animate-bounce">
+                <i class="fa-solid fa-paper-plane"></i>
+            </div>
+            <h3 class="font-orbitron text-2xl font-black tracking-wide text-gray-900 dark:text-white">¡CONSULTA RECIBIDA!</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                Nuestros ingenieros de arquitectura de red y desarrollo de software ya han recibido tu información. Analizaremos tus requerimientos técnicos para preparar una respuesta integral y ajustada.
+            </p>
+            <button onclick="closeSuccessModal()" class="px-8 py-3 bg-neonCian text-cyberBlack font-orbitron font-bold tracking-widest text-xs rounded-xl shadow-md hover:shadow-[0_0_15px_rgba(0,255,255,0.4)] transition-all duration-300 w-full min-h-[48px]">
+                ENTENDIDO, VOLVER AL PORTAL
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT DINÁMICO DE RESPONSIVIDAD Y GESTOS -->
+    <script>
+        // 1. Control del Menú Móvil
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+
+        // 2. Simulador de conexión Wallet Mockup
+        let isWalletConnected = false;
+        function toggleWalletMock() {
+            const walletBtn = document.getElementById('walletBtn');
+            const walletText = document.getElementById('walletText');
+            const notification = document.getElementById('walletNotification');
+            
+            if(!isWalletConnected) {
+                isWalletConnected = true;
+                walletText.innerText = "0x71C...8E90";
+                walletBtn.classList.add('bg-neonCian/20', 'border-neonMagenta', 'text-neonMagenta');
+                walletBtn.classList.remove('text-neonCian', 'border-neonCian');
+                
+                notification.classList.remove('translate-y-20', 'opacity-0');
+                notification.classList.add('translate-y-0', 'opacity-100');
+                
+                setTimeout(() => {
+                    notification.classList.add('translate-y-20', 'opacity-0');
+                    notification.classList.remove('translate-y-0', 'opacity-100');
+                }, 4000);
+            } else {
+                isWalletConnected = false;
+                walletText.innerText = "CONECTAR WALLET";
+                walletBtn.classList.remove('bg-neonCian/20', 'border-neonMagenta', 'text-neonMagenta');
+                walletBtn.classList.add('text-neonCian', 'border-neonCian');
+            }
+        }
+
+        // 3. Plantillas de Código Solidity para el Sandbox
+        const vulnerableTemplate = `// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract VulnerableWallet {
+    mapping(address => uint256) public balances;
+
+    function deposit() public payable {
+        balances[msg.sender] += msg.value;
+    }
+
+    // VULNERABLE A REENTRADA
+    function withdraw() public {
+        uint256 bal = balances[msg.sender];
+        require(bal > 0);
+
+        (bool sent, ) = msg.sender.call{value: bal}("");
+        require(sent, "Fallo al enviar Ether");
+
+        balances[msg.sender] = 0; // Estado actualizado despues del envío
+    }
+}`;
+
+        function loadTemplateCode() {
+            const editor = document.getElementById('smartContractCode');
+            editor.value = vulnerableTemplate;
+        }
+
+        // 4. Simulación de Auditoría
+        function simulateAudit() {
+            const code = document.getElementById('smartContractCode').value.trim();
+            const consoleBox = document.getElementById('auditConsoleContent');
+            const scoreNum = document.getElementById('safetyScore');
+            const safetyBadge = document.getElementById('safetyBadge');
+            
+            if(!code) {
+                consoleBox.innerHTML = `
+                    <div class="text-red-500 font-bold">&gt; ERROR: El editor de código está vacío.</div>
+                    <div class="text-gray-500">&gt; Por favor, escribe un contrato inteligente o carga la plantilla vulnerable.</div>
+                `;
+                return;
+            }
+
+            consoleBox.innerHTML = `
+                <div class="text-neonCian">&gt; Iniciando Escaneo Estático de Smart Contract...</div>
+                <div class="text-gray-400">&gt; Compilando código fuente con versión compiler v0.8.20...</div>
+            `;
+
+            setTimeout(() => {
+                consoleBox.innerHTML += `<div class="text-gray-400">&gt; Analizando grafos de control de flujo (CFG)...</div>`;
+                
+                setTimeout(() => {
+                    const containsReentrancy = code.includes(".call{") && code.indexOf("balances[msg.sender] = 0") > code.indexOf(".call{");
+                    const containsTxOrigin = code.includes("tx.origin");
+                    const containsSelfDestruct = code.includes("selfdestruct");
+
+                    let vulnerabilitiesFound = [];
+                    let score = 95;
+
+                    if (containsReentrancy) {
+                        vulnerabilitiesFound.push({
+                            type: "Gravedad: CRÍTICA",
+                            name: "Inyección por Reentrada Detectada",
+                            desc: "Modificación de balances después de llamada externa (msg.sender.call)."
+                        });
+                        score -= 55;
+                    }
+
+                    if (containsTxOrigin) {
+                        vulnerabilitiesFound.push({
+                            type: "Gravedad: ALTA",
+                            name: "Uso de tx.origin en Autenticación",
+                            desc: "Puede permitir ataques de phishing que intercepten autorizaciones."
+                        });
+                        score -= 20;
+                    }
+
+                    if (containsSelfDestruct) {
+                        vulnerabilitiesFound.push({
+                            type: "Gravedad: MEDIA",
+                            name: "Uso de Auto-Destrucción",
+                            desc: "Utilizar selfdestruct devalúa la confianza inmutable del contrato."
+                        });
+                        score -= 10;
+                    }
+
+                    if (vulnerabilitiesFound.length > 0) {
+                        let vulnHtml = `<div class="text-red-400 font-bold">&gt; ESCANEO COMPLETO - SE ENCONTRARON VULNERABILIDADES:</div>`;
+                        vulnerabilitiesFound.forEach(v => {
+                            vulnHtml += `
+                                <div class="mt-2 border-l-2 border-red-500 pl-2 text-gray-700 dark:text-gray-300">
+                                    <span class="text-red-500 font-bold text-xs">${v.type}</span><br>
+                                    <span class="text-gray-900 dark:text-white font-bold">${v.name}</span><br>
+                                    <span class="text-xs text-gray-500 dark:text-gray-400">${v.desc}</span>
+                                </div>
+                            `;
+                        });
+                        consoleBox.innerHTML = vulnHtml;
+                        scoreNum.innerText = `${score} / 100`;
+                        scoreNum.className = "text-xl font-orbitron font-bold text-red-500 neon-text-magenta";
+                        safetyBadge.innerText = "VULNERABLE";
+                        safetyBadge.className = "px-3 py-1 rounded-full text-xs font-bold bg-red-950/40 text-red-400 border border-red-800/40";
+                    } else {
+                        consoleBox.innerHTML = `
+                            <div class="text-neonCian font-bold">&gt; ESCANEO COMPLETO - ESTADO SEGURO:</div>
+                            <div class="text-gray-600 dark:text-gray-300 mt-2">&gt; No se encontraron fallas comunes de seguridad como reentradas de flujo o delegación insegura de firma. El consumo de Gas estimado es óptimo.</div>
+                        `;
+                        scoreNum.innerText = `98 / 100`;
+                        scoreNum.className = "text-xl font-orbitron font-bold text-neonCian neon-text-cian";
+                        safetyBadge.innerText = "SEGURO";
+                        safetyBadge.className = "px-3 py-1 rounded-full text-xs font-bold bg-emerald-950/40 text-emerald-400 border border-emerald-800/40";
+                    }
+                }, 1000);
+            }, 800);
+        }
+
+        // 5. Manejo de Formulario y Modal
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const modal = document.getElementById('successModal');
+            modal.classList.remove('hidden');
+            document.getElementById('contactForm').reset();
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.add('hidden');
+        }
+
+        // 6. TOGGLE DE TEMA COMPLETO Y REALISTA (DÍA/NOCHE)
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('themeIcon');
+            
+            if (body.classList.contains('dark')) {
+                // Cambiar a light mode
+                body.classList.remove('dark');
+                body.classList.add('light');
+                themeIcon.className = "fa-solid fa-sun text-amber-500";
+            } else {
+                // Cambiar a dark mode
+                body.classList.remove('light');
+                body.classList.add('dark');
+                themeIcon.className = "fa-solid fa-moon text-neonCian";
+            }
+        }
+
+        // 7. SWIPER / CONTROL DE DESLIZAMIENTO TÁCTIL PARA DOMINIOS (RESPONSIVO DINÁMICO)
+        let currentDomainIndex = 0;
+        const totalDomainSlides = 2; // Tarjetas en móvil
+
+        function updateDomainSlide() {
+            const container = document.getElementById('domainContainer');
+            const dots = document.getElementById('dotIndicators').children;
+            
+            // Solo aplicar transform si el carrusel es visible (ancho de pantalla < 1024px)
+            if (window.innerWidth < 1024) {
+                const width = container.offsetWidth;
+                container.style.transform = `translateX(-${currentDomainIndex * (width + 24)}px)`; // 24px es el gap-6
+                
+                // Actualizar indicadores visuales
+                for (let i = 0; i < dots.length; i++) {
+                    if (i === currentDomainIndex) {
+                        dots[i].className = "w-2.5 h-2.5 rounded-full bg-neonMagenta transition-all duration-300";
+                    } else {
+                        dots[i].className = "w-2.5 h-2.5 rounded-full bg-gray-500/40 transition-all duration-300";
+                    }
+                }
+            } else {
+                container.style.transform = "translateX(0px)";
+            }
+        }
+
+        function nextDomainSlide() {
+            if (currentDomainIndex < totalDomainSlides - 1) {
+                currentDomainIndex++;
+                updateDomainSlide();
+            }
+        }
+
+        function prevDomainSlide() {
+            if (currentDomainIndex > 0) {
+                currentDomainIndex--;
+                updateDomainSlide();
+            }
+        }
+
+        function goToDomainSlide(index) {
+            currentDomainIndex = index;
+            updateDomainSlide();
+        }
+
+        // SOPORTE DE GESTOS SWIPE EN DISPOSITIVOS TÁCTILES
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const swipeZone = document.getElementById('domainContainer');
+
+        swipeZone.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, {passive: true});
+
+        swipeZone.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipeGesture();
+        }, {passive: true});
+
+        function handleSwipeGesture() {
+            if (touchStartX - touchEndX > 50) {
+                nextDomainSlide(); // Deslizar izquierda -> Siguiente
+            }
+            if (touchEndX - touchStartX > 50) {
+                prevDomainSlide(); // Deslizar derecha -> Anterior
+            }
+        }
+
+        // 8. CANVAS RESPONSIVO DE NODOS Y PARTÍCULAS DE RENDIMIENTO INTELIGENTE
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 150 };
+
+        // Escuchar redimensionamiento dinámicamente
+        window.addEventListener('resize', () => {
+            setupCanvas();
+            updateDomainSlide();
+        });
+
+        // Eventos de ratón y tacto para interactuar con partículas
+        window.addEventListener('mousemove', e => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        window.addEventListener('touchmove', e => {
+            if(e.touches.length > 0) {
+                mouse.x = e.touches[0].clientX;
+                mouse.y = e.touches[0].clientY;
+            }
+        }, {passive: true});
+
+        window.addEventListener('mouseleave', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        function setupCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            // DENSIDAD ADAPTABLE: Reducir partículas en móvil para cuidar CPU/Batería
+            const particleCount = window.innerWidth < 768 ? 35 : 100;
+            
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: (Math.random() - 0.5) * 0.4,
+                    radius: Math.random() * 2 + 1
+                });
+            }
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Detectar el tema para pintar colores de partícula dinámicos
+            const isDark = document.body.classList.contains('dark');
+            const particleColor = isDark ? 'rgba(0, 255, 255, 0.5)' : 'rgba(109, 40, 217, 0.3)';
+            const lineColor = isDark ? 'rgba(255, 0, 255, 0.04)' : 'rgba(0, 0, 0, 0.03)';
+            
+            ctx.fillStyle = particleColor;
+            ctx.strokeStyle = lineColor;
+            
+            for (let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+                
+                // Movimiento
+                p.x += p.vx;
+                p.y += p.vy;
+                
+                // Rebotes límites
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                
+                // Interacción con ratón/toque
+                if (mouse.x && mouse.y) {
+                    let dx = p.x - mouse.x;
+                    let dy = p.y - mouse.y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < mouse.radius) {
+                        let force = (mouse.radius - distance) / mouse.radius;
+                        p.x += (dx / distance) * force * 2;
+                        p.y += (dy / distance) * force * 2;
+                    }
+                }
+                
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Trazar conexiones
+                for (let j = i + 1; j < particles.length; j++) {
+                    let p2 = particles[j];
+                    let dx = p.x - p2.x;
+                    let dy = p.y - p2.y;
+                    let dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 120) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(drawParticles);
+        }
+
+        // 9. FEEDS DEL HUD DEL HERO EN TIEMPO REAL
+        let currentBlock = 7423;
+        function updateHeroHUD() {
+            const blockEl = document.getElementById('hudBlockNumber');
+            const gasBar = document.getElementById('hudGasBar');
+            const gasVal = document.getElementById('hudGasVal');
+            
+            setInterval(() => {
+                // Simular nuevos bloques
+                if(Math.random() > 0.4) {
+                    currentBlock += Math.floor(Math.random() * 3) + 1;
+                    blockEl.innerText = `BLOQUE #${currentBlock}`;
+                }
+                
+                // Simular costos de Gas variables
+                const gas = Math.floor(Math.random() * 20) + 25; // 25 a 45 Gwei
+                gasVal.innerText = `${gas} Gwei`;
+                
+                // Mapear barra de gas responsivamente
+                const percentage = Math.min(100, Math.max(15, ((gas - 20) / 30) * 100));
+                gasBar.style.width = `${percentage}%`;
+            }, 3000);
+        }
+
+        // Ejecutar Inicialización
+        window.onload = function() {
+            setupCanvas();
+            drawParticles();
+            updateHeroHUD();
+        };
+    </script>
+</body>
+</html>
